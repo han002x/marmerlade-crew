@@ -2,6 +2,8 @@
 
 [Marmerlade](https://github.com/han002x/marmerlade) as a [Kiro Crew](https://kiro.dev/docs/crew.md) app. Your Crew agents build diagrams, wiki pages and slide decks through MCP. You fold, style and present them in the editor, inside Crew.
 
+![Marmerlade in Kiro Crew](assets/kirocrew-app.png)
+
 ## Install
 
 Needs Kiro Crew 0.14.0 or newer and Node.js 22.12 or newer.
