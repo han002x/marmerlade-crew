@@ -1,0 +1,62 @@
+{
+  "name": "marmerlade",
+  "version": "0.1.0",
+  "displayName": "Marmerlade",
+  "description": "Diagrams, wiki pages and slide decks in Mermaid and Markdown. Your agents build the workspace through MCP. You fold, style and present it in the editor.",
+  "author": "han002x",
+  "license": "MIT",
+  "minKiroCrewVersion": "0.14.0",
+  "tags": ["diagrams", "mermaid", "markdown", "wiki", "slides", "documentation"],
+  "iconPath": "assets/icon.png",
+  "highlights": [
+    "Agents draw foldable Mermaid diagrams, write linked wiki pages and build slide decks.",
+    "One workspace, shared by every session and the editor, live.",
+    "Everything stays Mermaid and Markdown compatible. Export Mermaid, PDF, GIF and PowerPoint.",
+    "Runs on your machine. The workspace is one JSON file."
+  ],
+  "skills": [
+    "skills/marmerlade-crew",
+    "skills/marmerlade-director",
+    "skills/marmerlade-codebase-map",
+    "skills/marmerlade-docs"
+  ],
+  "mcpServers": {
+    "marmerlade": { "url": "http://127.0.0.1:9100/mcp" }
+  },
+  "backend": {
+    "entryPoint": "backend/server.mjs",
+    "type": "node",
+    "port": "auto",
+    "healthCheck": "/",
+    "webOrigin": true
+  },
+  "ui": {
+    "entry": "dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/marmerlade",
+        "label": "Marmerlade",
+        "icon": "Workflow"
+      }
+    ]
+  },
+  "permissions": {
+    "api": []
+  },
+  "setup": {
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "workspaceFile": {
+          "type": "string",
+          "title": "Workspace file",
+          "description": "Absolute path of the .marmerlade.json file. Empty uses the app data folder. Restart the app after changing it."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "platform": {
+    "os": ["macos", "linux"]
+  }
+}
